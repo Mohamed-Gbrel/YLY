@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YLY Season 8 — خطة المحتوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --navy: #070D1E;
+    --navy2: #0D1530;
+    --navy3: #132050;
+    --gold: #F5C842;
+    --gold2: #FFDE6B;
+    --blue-bright: #3B82F6;
+    --white: #F0F4FF;
+    --muted: #8899BB;
+    --card: #0F1A36;
+    --border: rgba(59,130,246,0.18);
+    --radius: 16px;
+  }
+ 
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+ 
+  /* pitch lines background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(59,130,246,0.03) 0px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg,  rgba(59,130,246,0.03) 0px, transparent 1px, transparent 80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+ 
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 600px; height: 600px; background: rgba(59,130,246,0.07); top: -200px; right: -200px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(245,200,66,0.05); bottom: 100px; left: -150px; }
+ 
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+ 
+  .season-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 6px 20px;
+    border-radius: 40px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+ 
+  header h1 {
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+ 
+  header h1 span { color: var(--gold); }
+ 
+  header p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 8px;
+  }
+ 
+  .author-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 8px 18px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+ 
+  .author-tag strong { color: var(--white); }
+ 
+  /* PLATFORM TABS */
+  .tabs-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 0 20px 40px;
+    display: flex;
+    justify-content: center;
+  }
+ 
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px;
+  }
+ 
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+ 
+  .tab-btn:hover { color: var(--white); background: rgba(59,130,246,0.1); }
+  .tab-btn.active { background: var(--gold); color: var(--navy); }
+  .tab-btn .dot { width: 8px; height: 8px; border-radius: 50%; }
+ 
+  /* GRID */
+  .grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 0 24px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+ 
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 0 16px 0 80px;
+    opacity: 0.07;
+    transition: opacity 0.3s;
+  }
+ 
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59,130,246,0.45);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+ 
+  .card:hover::before { opacity: 0.15; }
+ 
+  /* platform accent colors */
+  .card[data-platform="instagram"]::before { background: #E1306C; }
+  .card[data-platform="tiktok"]::before    { background: #69C9D0; }
+  .card[data-platform="facebook"]::before  { background: #1877F2; }
+  .card[data-platform="linkedin"]::before  { background: #0A66C2; }
+  .card[data-platform="x"]::before         { background: #FFFFFF; }
+  .card[data-platform="website"]::before   { background: #F5C842; }
+ 
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+ 
+  .platform-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+ 
+  .platform-pill .icon { font-size: 15px; }
+ 
+  .instagram  { background: rgba(225,48,108,0.12); color: #F472B6; border: 1px solid rgba(225,48,108,0.25); }
+  .tiktok     { background: rgba(105,201,208,0.12); color: #67E8F9; border: 1px solid rgba(105,201,208,0.25); }
+  .facebook   { background: rgba(24,119,242,0.12); color: #60A5FA; border: 1px solid rgba(24,119,242,0.25); }
+  .linkedin   { background: rgba(10,102,194,0.12); color: #7CB9F4; border: 1px solid rgba(10,102,194,0.3); }
+  .x-twitter  { background: rgba(255,255,255,0.07); color: #D1D5DB; border: 1px solid rgba(255,255,255,0.15); }
+  .website    { background: rgba(245,200,66,0.1); color: #F5C842; border: 1px solid rgba(245,200,66,0.25); }
+ 
+  .idea-num {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+ 
+  .card h3 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+ 
+  .card p.desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+ 
+  /* axes badges */
+  .axes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+ 
+  .axis-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(59,130,246,0.1);
+    color: #93C5FD;
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+ 
+  .axis-badge::before { content: '⚡'; font-size: 10px; }
+ 
+  /* CTA section */
+  .cta-box {
+    background: rgba(245,200,66,0.07);
+    border: 1px solid rgba(245,200,66,0.18);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+  }
+ 
+  .cta-label {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+ 
+  .cta-text {
+    font-size: 13px;
+    color: #D4BC6A;
+    line-height: 1.7;
+  }
+ 
+  /* ref section */
+  .ref-box {
+    margin-top: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(136,153,187,0.7);
+  }
+ 
+  .ref-box::before { content: '🎯'; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+ 
+  /* AXES LEGEND */
+  .legend {
+    position: relative;
+    z-index: 10;
+    margin: 0 24px 50px;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+ 
+  .legend h2 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+ 
+  .legend h2::before { content: '🏟️'; }
+ 
+  .axes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+ 
+  .axis-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #8899BB;
+    line-height: 1.5;
+  }
+ 
+  .axis-num {
+    min-width: 28px; height: 28px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #93C5FD;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+ 
+  /* hidden */
+  .card.hidden { display: none; }
+ 
+  /* stats strip */
+  .stats-strip {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding: 0 24px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+ 
+  .stat-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 10px 22px;
+  }
+ 
+  .stat-chip .num { font-size: 20px; font-weight: 900; color: var(--gold); }
+  .stat-chip .lbl { font-size: 12px; color: var(--muted); }
+ 
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 30px 20px 50px;
+    color: rgba(136,153,187,0.4);
+    font-size: 13px;
+  }
+ 
+  footer span { color: var(--gold); opacity: 0.7; }
+ 
+  /* ACTION BUTTONS */
+  .action-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 24px 44px;
+    flex-wrap: wrap;
+  }
+ 
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+    text-decoration: none;
+  }
+ 
+  .action-btn:active { transform: scale(0.97); }
+ 
+  .btn-copy {
+    background: var(--card);
+    color: var(--white);
+    border: 1.5px solid rgba(59,130,246,0.35);
+  }
+  .btn-copy:hover { border-color: rgba(59,130,246,0.7); box-shadow: 0 0 20px rgba(59,130,246,0.15); }
+  .btn-copy.copied { border-color: #22c55e; color: #86efac; }
+ 
+  .btn-pdf {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-pdf:hover { box-shadow: 0 6px 28px rgba(245,200,66,0.35); transform: translateY(-1px); }
+ 
+  .btn-icon { font-size: 18px; }
+ 
+  /* PRINT STYLES */
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #070D1E !important; color: #F0F4FF !important; }
+    body::before, .glow-orb, .tabs-wrap, .action-bar { display: none !important; }
+    header { padding: 30px 20px 20px; }
+    .stats-strip { padding-bottom: 20px; }
+    .grid { padding: 0 16px 30px; gap: 14px; }
+    .card { break-inside: avoid; page-break-inside: avoid; border: 1px solid rgba(59,130,246,0.3) !important; }
+    .legend { margin: 0 16px 30px; break-inside: avoid; }
+    footer { padding: 20px; }
+    @page { size: A4; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+ 
+<!-- HEADER -->
+<header>
+  <div class="season-badge">📋 خطة المحتوى</div>
+  <h1>الموسم الثامن<br><span>YLY Season 8</span></h1>
+  <p>استراتيجية المحتوى الرقمي عبر كل المنصات — بأسلوب الملعب</p>
+  <div class="author-tag">
+    <span>🎯</span>
+    <span>من إعداد: <strong>محمد جبريل</strong> · المحافظة 7G</span>
+  </div>
+</header>
+ 
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-chip"><span class="num">6</span><span class="lbl">منصات</span></div>
+  <div class="stat-chip"><span class="num">11</span><span class="lbl">فكرة إبداعية</span></div>
+  <div class="stat-chip"><span class="num">8</span><span class="lbl">محاور استراتيجية</span></div>
+  <div class="stat-chip"><span class="num">٨</span><span class="lbl">السيزون القادم</span></div>
+</div>
+ 
+<!-- ACTION BUTTONS -->
+<div class="action-bar">
+  <button class="action-btn btn-copy" id="copyBtn" onclick="copyAllIdeas()">
+    <span class="btn-icon">📋</span>
+    <span id="copyLabel">نسخ جميع الأفكار</span>
+  </button>
+  <button class="action-btn btn-pdf" onclick="downloadPDF()">
+    <span class="btn-icon">📄</span>
+    تحميل PDF
+  </button>
+</div>
+ 
+<!-- PLATFORM TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterPlatform('all', this)">⚽ الكل</button>
+    <button class="tab-btn" onclick="filterPlatform('instagram', this)"><span class="platform-pill icon">📸</span>Instagram</button>
+    <button class="tab-btn" onclick="filterPlatform('tiktok', this)"><span class="platform-pill icon">🎵</span>TikTok</button>
+    <button class="tab-btn" onclick="filterPlatform('facebook', this)"><span class="platform-pill icon">👥</span>Facebook</button>
+    <button class="tab-btn" onclick="filterPlatform('linkedin', this)"><span class="platform-pill icon">💼</span>LinkedIn</button>
+    <button class="tab-btn" onclick="filterPlatform('x', this)"><span class="platform-pill icon">✖️</span>X</button>
+    <button class="tab-btn" onclick="filterPlatform('website', this)"><span class="platform-pill icon">🌐</span>Website</button>
+  </div>
+</div>
+ 
+<!-- CARDS GRID -->
+<div class="grid" id="grid">
+ 
+  <!-- INSTAGRAM 1 -->
+  <div class="card" data-platform="instagram">
+    <div class="card-header">
+      <span class="platform-pill instagram"><span class="icon">📸</span>Instagram</span>
+      <span class="idea-num">فكرة ١</span>
+    </div>
+    <h3>ريلز "Match Cut"<br>🔵 الفست الأزرق</h3>
+    <p class="desc">فيديو ريلز سريع يبدأ بشاب في التراك لابس فست YLY الأزرق، ومع الـ Drop بتاع أغنية ويجز "عز العرب" يحصل Match Cut سريع لشخص في مدرج إستاد أو ليدر بيسلم الفست لميمبر جديد. التصوير يعتمد على السلاسة والـ Vibe الحماسي.</p>
+    <div class="axes">
+      <span class="axis-badge">محور ١ — جيل بيسلم جيل</span>
+      <span class="axis-badge">محور ٧ — طاقة المكان</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"منشن لـ أول جيل عرفته في الكيان، وقوله سيبت أثر إيه"</div>
+    </div>
+    <div class="ref-box">ريفرانس: فيديوهات Nike Football في الـ Match Cut السريع</div>
+  </div>
+ 
+  <!-- INSTAGRAM 2 -->
+  <div class="card" data-platform="instagram">
+    <div class="card-header">
+      <span class="platform-pill instagram"><span class="icon">📸</span>Instagram</span>
+      <span class="idea-num">فكرة ٢</span>
+    </div>
+    <h3>كورسيل "الريمونتادا النفسية" 🔵</h3>
+    <p class="desc">ألبوم صور بتصميم أزرق. أول صورة: "لو ضيعت ضربة جزاء في سيزون 7.. الملعب لسه شغال". كلام محفز بأسلوب تكتيكات المدربين على البورد — الغلط في الـ Tasks مش نهاية، ده بداية لـ "فرصة تانية".</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٤ — الرحلة مش اللحظة</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"اكتب في كومنت أكتر غلطة اتعلمت منها في السيزون اللي فات وطلعتك أحسن"</div>
+    </div>
+    <div class="ref-box">ريفرانس: تصميمات Bleacher Report والـ Typography المودرن</div>
+  </div>
+ 
+  <!-- TIKTOK 1 -->
+  <div class="card" data-platform="tiktok">
+    <div class="card-header">
+      <span class="platform-pill tiktok"><span class="icon">🎵</span>TikTok</span>
+      <span class="idea-num">فكرة ١</span>
+    </div>
+    <h3>تريند الـ POV<br>"نفق التحول" 🌀</h3>
+    <p class="desc">تصوير عفوي بالموبايل Ultra-wide لشاب داخل من نفق مظلم (إستاد أو طرقة الكلية) وهو متوتر ماسك نوتس، وفجأة يخرج على مكان منور والشباب بيسقفوا له. تراك Imagine Dragons — Believer.</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٥ — نفق التحول</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"خايف من المقابلة؟ ادخل النفق وسيب الباقي على السيزون 8"</div>
+    </div>
+    <div class="ref-box">ريفرانس: تريندات الـ POV ودخول اللاعبين للملاعب على TikTok</div>
+  </div>
+ 
+  <!-- TIKTOK 2 -->
+  <div class="card" data-platform="tiktok">
+    <div class="card-header">
+      <span class="platform-pill tiktok"><span class="icon">🎵</span>TikTok</span>
+      <span class="idea-num">فكرة ٢</span>
+    </div>
+    <h3>فيديو "صافرة البداية" 📯<br>The Kick-off Sound</h3>
+    <p class="desc">شاشة سوداء + صوت صافرة حادة + Fast Cuts (أقل من ثانية لكل لقطة) لشباب بيلبسوا الفست الأزرق وداخلين باب المقابلات. ينتهي بجملة بنيون مضيء: "قرار واحد.. بيبدأ رحلة مابتنتهيش".</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٨ — الوعي والتمكين</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"صافرة السيزون 8 ضربت! دوس على اللينك في البايو وانزل الملعب قبل ما الوقت يخلص"</div>
+    </div>
+    <div class="ref-box">ريفرانس: فيديوهات Sound Effects السريعة والـ Fast Cuts الرياضي</div>
+  </div>
+ 
+  <!-- FACEBOOK 1 -->
+  <div class="card" data-platform="facebook">
+    <div class="card-header">
+      <span class="platform-pill facebook"><span class="icon">👥</span>Facebook</span>
+      <span class="idea-num">فكرة ١</span>
+    </div>
+    <h3>بوست "الـ Assist التكتيكي" ⚽</h3>
+    <p class="desc">جرافيك مصمم كخطة كورة (4-3-3) بس المراكز مكتوب عليها: PR — HR — Logistics — Media. بيناقش إزاي التمريرة الصح بين التيمات هي اللي بتجيب الجول (الإيفنت الناجح).</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٣ — العمل الجماعي</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"تاغ لـ صاحبك الـ Playmaker اللي بيعملك أحسن Assist في التيم"</div>
+    </div>
+    <div class="ref-box">ريفرانس: تحليلات خطط الـ Goal جماهير + الإنفوجرافيك التكتيكي</div>
+  </div>
+ 
+  <!-- FACEBOOK 2 -->
+  <div class="card" data-platform="facebook">
+    <div class="card-header">
+      <span class="platform-pill facebook"><span class="icon">👥</span>Facebook</span>
+      <span class="idea-num">فكرة ٢</span>
+    </div>
+    <h3>ألبوم "حكايات الصافرة الأولى" 📖</h3>
+    <p class="desc">قصص نجاح حقيقية لـ "أول سيزون" لشباب بقوا دلوقتي بورد أو خريجين ناجحين. كل صورة = صورة أول يوم (تائه ومتردد) وصورته الحالية (قائد وواثق) مربوطين بـ "صافرة البداية".</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٨ — صافرة اللانهائية</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"حكايتك هتبدأ بصافرة تقديم السيزون 8.. مستني إيه؟"</div>
+    </div>
+    <div class="ref-box">ريفرانس: سلسلة Humans of New York في قصص الأشخاص والأثر</div>
+  </div>
+ 
+  <!-- LINKEDIN 1 -->
+  <div class="card" data-platform="linkedin">
+    <div class="card-header">
+      <span class="platform-pill linkedin"><span class="icon">💼</span>LinkedIn</span>
+      <span class="idea-num">فكرة ١</span>
+    </div>
+    <h3>مقال "أثر الـ Legacy في قيادة المؤسسات" 🏆</h3>
+    <p class="desc">بوست بروفيشينال عن مفهوم الـ "Legacy" في الإدارة — إزاي قائد بيمشي يسيب نظام مرن يخلي الكيان يكمل للـ Season 8 بنفس القوة، كأنه حلقة إنفينيتي متكاملة.</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٢ — الأثر بيكمل</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"شاركنا برأيك: كيف تبني أثراً مستداماً في فريقك الأكاديمي أو المهني؟"</div>
+    </div>
+    <div class="ref-box">ريفرانس: مقالات أديداس وفيفا القيادية على LinkedIn حول إدارة المواهب</div>
+  </div>
+ 
+  <!-- LINKEDIN 2 -->
+  <div class="card" data-platform="linkedin">
+    <div class="card-header">
+      <span class="platform-pill linkedin"><span class="icon">💼</span>LinkedIn</span>
+      <span class="idea-num">فكرة ٢</span>
+    </div>
+    <h3>بوست "المهارات العابرة للقارات" 🌍</h3>
+    <p class="desc">التنوع الجغرافي داخل YLY (CS، حقوق، هندسة، تجارة — من كل المحافظات) لما بيتجمع في الملعب بيعمل ميكس مهارات قوي زي تنظيم كأس العالم في دول بثقافات مختلفة.</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٦ — هدف واحد بيجمعنا</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"التنوع هو سر القوة.. من أي محافظة بتتابع رحلة السيزون 8؟"</div>
+    </div>
+    <div class="ref-box">ريفرانس: منشورات اليونيسيف ومشاريع UNDP الشبابية</div>
+  </div>
+ 
+  <!-- X 1 -->
+  <div class="card" data-platform="x">
+    <div class="card-header">
+      <span class="platform-pill x-twitter"><span class="icon">✖️</span>X (Twitter)</span>
+      <span class="idea-num">فكرة ١</span>
+    </div>
+    <h3>ثريد "لحظات الـ +90 في الكواليس" ⏱️</h3>
+    <p class="desc">ثريد بلغة الكورة الحماسية عن المواقف الطريفة والصعبة اللي بتحصل قبل الديدلاين أو تنظيم الإيفنتات (الـ +90)، والقدرة على الصمود لآخر دقيقة.</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٤ — رحلة السعي والتعب</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"شاركنا بأكتر موقف ريمونتادا عشته في تيمك السيزون اللي فات؟ #السيزون_الثامن"</div>
+    </div>
+    <div class="ref-box">ريفرانس: ثريدات النقاش الرياضي السريع والتريندات على X</div>
+  </div>
+ 
+  <!-- X 2 -->
+  <div class="card" data-platform="x">
+    <div class="card-header">
+      <span class="platform-pill x-twitter"><span class="icon">✖️</span>X (Twitter)</span>
+      <span class="idea-num">فكرة ٢</span>
+    </div>
+    <h3>X Space "صافرة البداية" 🎙️<br>الوعي والتمكين لجيل Z</h3>
+    <p class="desc">مساحة صوتية تجمع قادة الكيان والمؤثرين من الشباب للحديث عن رحلة التطوير على مدار 8 مواسم وإزاي الكيان بيشتغل كمركز طاقة.</p>
+    <div class="axes">
+      <span class="axis-badge">محور ٧ — طاقة المكان</span>
+      <span class="axis-badge">محور ٨ — الوعي والتمكين</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"اضبط المنبه.. صافرة نقاش السيزون 8 هتبدأ الليلة"</div>
+    </div>
+    <div class="ref-box">ريفرانس: Spaces التفاعلية للحسابات الرسمية للبراندات الكبرى</div>
+  </div>
+ 
+  <!-- WEBSITE -->
+  <div class="card" data-platform="website" style="grid-column: span 1;">
+    <div class="card-header">
+      <span class="platform-pill website"><span class="icon">🌐</span>Website</span>
+      <span class="idea-num">فكرة ١&٢</span>
+    </div>
+    <h3>صفحة "رحلة YLY"<br>Interactive Timeline 🗓️</h3>
+    <p class="desc">قسم تفاعلي متطور على الموقع يعرض تاريخ YLY من سيزون 1 لـ 8 مع قصص نجاح + صور وفيديوهات حصرية من الكواليس. زرار "شارك بصمتك" يتيح للخريجين رفع صورهم وكتابة سطر عن أثرهم. + كويز سريع عند دخول صفحة "انضم إلينا" يرجح للشخص التيم المناسب له (PR / HR / Media / Logistics).</p>
+    <div class="axes">
+      <span class="axis-badge">محور ١ — جيل بيسلم جيل</span>
+      <span class="axis-badge">محور ٢ — الأثر بيكمل</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">📣 Call to Action</div>
+      <div class="cta-text">"الأثر بيكمل بيك.. اضغط هنا عشان تحجز مكانك في سيزون 8 وتكتب قصتك"</div>
+    </div>
+    <div class="ref-box">ريفرانس: المواقع العالمية الكبيرة بالـ Interactive Timeline Scrolling</div>
+  </div>
+ 
+</div>
+ 
+<!-- AXES LEGEND -->
+<div class="legend">
+  <h2>المحاور الاستراتيجية للسيزون 8</h2>
+  <div class="axes-grid">
+    <div class="axis-item"><span class="axis-num">١</span>جيل بيسلم جيل</div>
+    <div class="axis-item"><span class="axis-num">٢</span>الأثر بيكمل والأشخاص بتمشي</div>
+    <div class="axis-item"><span class="axis-num">٣</span>العمل الجماعي — المنظومة كواحد</div>
+    <div class="axis-item"><span class="axis-num">٤</span>الرحلة مش اللحظة — فرصة تانية</div>
+    <div class="axis-item"><span class="axis-num">٥</span>نفق التحول — أحسن نسخة منك</div>
+    <div class="axis-item"><span class="axis-num">٦</span>هدف واحد رغم الاختلافات</div>
+    <div class="axis-item"><span class="axis-num">٧</span>طاقة المكان</div>
+    <div class="axis-item"><span class="axis-num">٨</span>صافرة اللانهائية — الوعي والتمكين</div>
+  </div>
+</div>
+ 
+<footer>
+ <span>Designed by Mohamed Gbrel</span>
+</footer>
+ 
+<script>
+  function filterPlatform(platform, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (platform === 'all' || card.dataset.platform === platform) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+ 
+  function copyAllIdeas() {
+    const platformLabels = {
+      instagram: '📸 Instagram',
+      tiktok: '🎵 TikTok',
+      facebook: '👥 Facebook',
+      linkedin: '💼 LinkedIn',
+      x: '✖️ X (Twitter)',
+      website: '🌐 Website'
+    };
+ 
+    let text = '🏆 YLY Season 8 — خطة المحتوى الرقمي\nبقلم: محمد جبريل · المحافظة 7G\n';
+    text += '═'.repeat(45) + '\n\n';
+ 
+    document.querySelectorAll('.card').forEach(card => {
+      const platform = card.dataset.platform;
+      const ideaNum = card.querySelector('.idea-num')?.innerText || '';
+      const title   = card.querySelector('h3')?.innerText.replace(/\n/g, ' ') || '';
+      const desc    = card.querySelector('.desc')?.innerText || '';
+      const axes    = [...card.querySelectorAll('.axis-badge')].map(b => b.innerText).join(' | ');
+      const cta     = card.querySelector('.cta-text')?.innerText || '';
+      const ref     = card.querySelector('.ref-box')?.innerText || '';
+ 
+      text += `${platformLabels[platform] || platform}  —  ${ideaNum}\n`;
+      text += `◈ ${title}\n`;
+      text += `${desc}\n`;
+      if (axes) text += `⚡ المحاور: ${axes}\n`;
+      if (cta)  text += `📣 CTA: ${cta}\n`;
+      if (ref)  text += `🎯 ${ref}\n`;
+      text += '─'.repeat(45) + '\n\n';
+    });
+ 
+    text += '═'.repeat(45) + '\n';
+    text += '📌 المحاور الاستراتيجية:\n';
+    document.querySelectorAll('.axis-item').forEach(item => {
+      text += `  • ${item.innerText.trim()}\n`;
+    });
+ 
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const lbl = document.getElementById('copyLabel');
+      btn.classList.add('copied');
+      lbl.textContent = '✅ تم النسخ!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        lbl.textContent = 'نسخ جميع الأفكار';
+      }, 2500);
+    }).catch(() => {
+      alert('⚠️ تأكد من إذن الـ Clipboard في المتصفح');
+    });
+  }
+ 
+  function downloadPDF() {
+    const btn = document.querySelector('.btn-pdf');
+    btn.innerHTML = '<span class="btn-icon">⏳</span> جاري التحضير...';
+    btn.style.opacity = '0.75';
+    setTimeout(() => {
+      window.print();
+      btn.innerHTML = '<span class="btn-icon">📄</span> تحميل PDF';
+      btn.style.opacity = '1';
+    }, 300);
+  }
+</script>
+</body>
+</html>
